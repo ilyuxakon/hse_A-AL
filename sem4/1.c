@@ -55,24 +55,36 @@ char* strtok(const char *s, const char *delims)
     return start;
 }
 
-// char** split(char *s, const char *token){
-//     char **ret = (char**)calloc(1, sizeof(char*));
-//     char *next_s;
-//     int i = 0;
-//     while (){
-//         char *sub_s = calloc(next_s - s, sizeof(char));
-//         for (char *j = s; j != next_s; ++j){
-//             *(sub_s + (s - j)) = *j; 
-//         }
-//         ret[i++] = sub_s;
-//         ret = realloc(ret, sizeof(ret) / sizeof(ret[0]) + 1);
-//     }
-//     ret[i] = NULL;
-//     return ret;
-// }
+char** split(const char *s, const char *token)
+{
+    char **ret = (char**)calloc(2, sizeof(char*));
+    if (ret == NULL)
+    {
+        return NULL;
+    }
+    char *new_line = strtok(s, token);
+    int ret_size = 2 * sizeof(ret[0]);
+    int i = 0;
+    ret[i++] = new_line;
+    while ((new_line = strtok(NULL, token)) != NULL)
+    {
+        if (i + 1 >= ret_size)
+        {
+            ret_size *= 2;
+            ret = (char**)realloc(ret, ret_size);
+            if (ret == NULL)
+            {
+                return NULL;
+            }
+        }
+        ret[i++] = new_line;
+    }
+    ret[i] = NULL;
+    return ret;
+}
 
 int main(){
-    char s[] = "";
+    // char s[] = "";
     // printf("%d", palindrome(s));
 
     // char *a = strtok("ABCDABC", "FASDASD");
@@ -86,35 +98,41 @@ int main(){
     // for (int i = 0; i < sizeof(b) / sizeof(b[0]) - 1; ++i){
     //     printf("%s", b[i]);
     // }
-    char string[] = "A string\tof ,,tokens\nand some  more tokens";
-    char seps[]   = " ,\t\n";
-    char *token;
-    printf( "Tokens:\n" );
+    // char string[] = "A string\tof ,,tokens\nand some  more tokens";
+    // char seps[]   = " ,\t\n";
+    // char *token;
+    // printf( "Tokens:\n" );
 
-    // Establish string and get the first token:
-    token = strtok( string, seps ); // C4996
-    // Note: strtok is deprecated; consider using strtok_s instead
-    while( token != NULL )
+    // // Establish string and get the first token:
+    // token = strtok( string, seps ); // C4996
+    // // Note: strtok is deprecated; consider using strtok_s instead
+    // while( token != NULL )
+    // {
+    //     // While there are tokens in "string"
+    //     printf( "%s\n", token );
+
+    //     // Get next token:
+    //     token = strtok( NULL, seps ); // C4996
+    // }
+    // char new_string[] = "a\n\nb\n\nc     d\t,,,\tc";
+
+    // printf( "\nTokens:\n" );
+
+    // // Establish string and get the first token:
+    // token = strtok( new_string, seps ); // C4996
+    // // Note: strtok is deprecated; consider using strtok_s instead
+    // while( token != NULL )
+    // {
+    //     // While there are tokens in "string"
+    //     printf( "%s\n", token );
+
+    //     // Get next token:
+    //     token = strtok( NULL, seps ); // C4996
+    // }
+    char S[] = "Hello brand\tnew\nword";
+    char **A = split(S, " \n\t");
+    for (int i = 0; A[i] != NULL; ++i)
     {
-        // While there are tokens in "string"
-        printf( "%s\n", token );
-
-        // Get next token:
-        token = strtok( NULL, seps ); // C4996
-    }
-    char new_string[] = "a\n\nb\n\nc     d\t,,,\tc";
-
-    printf( "\nTokens:\n" );
-
-    // Establish string and get the first token:
-    token = strtok( new_string, seps ); // C4996
-    // Note: strtok is deprecated; consider using strtok_s instead
-    while( token != NULL )
-    {
-        // While there are tokens in "string"
-        printf( "%s\n", token );
-
-        // Get next token:
-        token = strtok( NULL, seps ); // C4996
+        printf("%s\n", A[i]);
     }
 }
