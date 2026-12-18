@@ -1,12 +1,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int palindrome(const char *s){
+int palindrome(const char *s)
+{
     char *sb = (char*)s;
     while (*sb != '\0')
+    {
         ++sb;
+    }
     --sb;
-    while (sb > s && *sb == *s){
+    while (sb > s && *sb == *s)
+    {
         ++s;
         --sb;
     }
@@ -32,7 +36,8 @@ char* strtok(const char *s, const char *delims)
     while (flag)
     {
         flag = 0;
-        for (int i = 0; *(delims + i) != '\0'; ++i){
+        for (int i = 0; *(delims + i) != '\0'; ++i)
+        {
             if (*st == *(delims + i))
             {
                 ++st;
